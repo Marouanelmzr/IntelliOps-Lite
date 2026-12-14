@@ -3,7 +3,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, agent-test]
   pull_request:
     branches: [main]
 
@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
 
       - name: Verification de la syntaxe Python
-        run: python -m compileall -q src tests
+        run: python -m compileall -q src test
 
       - name: Tests
         run: python -m unittest -v
