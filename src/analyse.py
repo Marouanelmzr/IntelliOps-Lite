@@ -27,7 +27,7 @@ def rechercher_runbook(evt: Evenement, base: dict):
 
     return None
 
-
+#
 def classer(evt: Evenement) -> str:
     if evt.event_type == "CONTAINER_RESTART":
         resultat = re.search(r"restarts=(\d+)", evt.message)
