@@ -1,6 +1,6 @@
 import re
 
-from src.contrat import Analyse, Evenement
+from src.contrat import Analyse, Evenements
 
 
 def est_doublon(evt: Evenement, deja_vus: set) -> bool:
