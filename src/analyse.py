@@ -1,6 +1,6 @@
 import re
 
-from src.contrat import Analyse, Evenements
+from src.contrat import Analyse, Evenement
 
 
 def est_doublon(evt: Evenement, deja_vus: set) -> bool:
@@ -33,7 +33,7 @@ def classer(evt: Evenement) -> str:
         resultat = re.search(r"restarts=(\d+)", evt.message)
         redemarrages = int(resultat.group(1)) if resultat else 0
 
-        if redemarrages >= 10:
+        if redemarrages > 10:
             return "CRITICAL"
 
         return "MEDIUM"
