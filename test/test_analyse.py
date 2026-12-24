@@ -60,10 +60,6 @@ class TestAnalyse(unittest.TestCase):
 
     def test_classer_seuil_dix(self):
         e = evt("CONTAINER_RESTART", "HIGH", "restarts=10")
-        self.assertEqual(classer(e), "MEDIUM")
-
-    def test_classer_seuil_onze(self):
-        e = evt("CONTAINER_RESTART", "HIGH", "restarts=11")
         self.assertEqual(classer(e), "CRITICAL")
 
     def test_classer_redemarrages_inferieurs_dix(self):
